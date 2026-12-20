@@ -35,7 +35,24 @@
     <div class="wrap">
       <section>
         <h1>Résumé</h1>
-        <p><a href="resume.pdf">Download my résumé (PDF)</a></p>
+      </section>
+      <section aria-labelledby="resume-view">
+        <h2 id="resume-view" class="visually-hidden" style="position:absolute;left:-999px">My résumé</h2>
+        <div class="ticket">
+          <div class="main">
+            <!-- The PDF shows right on the page. A phone that cannot show it sees the links instead. -->
+            <object data="resume.pdf#view=FitH" type="application/pdf" aria-label="Nathan Ewing's résumé (PDF)" style="display:block;width:100%;aspect-ratio:8.5/11;border:0;background:#fff">
+              <p><a href="resume.pdf">Open my résumé (PDF)</a></p>
+            </object>
+          </div>
+          <div class="stub">
+            <p class="label">Résumé</p>
+            <ul>
+              <li><a href="resume.pdf" download>Download (PDF)</a></li>
+              <li><a href="resume.pdf" target="_blank" rel="noopener">Open in a new tab</a></li>
+            </ul>
+          </div>
+        </div>
       </section>
     </div>
   </main>
