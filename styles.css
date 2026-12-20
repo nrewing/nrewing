@@ -23,6 +23,8 @@
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
+/* Anchor jumps (like #direction) would land under the sticky bar without this. */
+html { scroll-padding-top: 6rem; }
 
 body {
   margin: 0;
@@ -55,7 +57,9 @@ a:hover { color: var(--accent); }
 
 /* ---------- Header and navigation ---------- */
 /* Navy bar across the top; every color inside it is white so contrast stays high (about 16:1) */
-.site-header { background: var(--ink); color: #fff; }
+/* Sticky: the bar stays at the top while the page scrolls under it.
+   z-index keeps the ticket and its notches from drawing over it. */
+.site-header { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 10; }
 .site-header .wrap {
   display: flex; flex-wrap: wrap; align-items: center;
   justify-content: space-between; gap: 0.25rem 1.5rem;
