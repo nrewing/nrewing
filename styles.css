@@ -1,21 +1,22 @@
 /* Nathan Ewing site. One stylesheet shared by all five pages.
-   Tokens first, so a color or size change happens in one place. */
+   Tokens first, so a color or size change happens in one place.
+   Round 2 (Dec 20): coastal navy and white, quieter type, same ticket-stub device. */
 :root {
-  --ground: #F6F1E6;   /* cream page background */
-  --ink: #14233C;      /* navy: all body text and headings */
-  --accent: #B5483E;   /* Nantucket red: buttons, rules, accents (4.7:1 on cream) */
-  --surface: #E9E4D8;  /* slightly darker cream for panels */
-  --tint: #DCE2EC;     /* pale navy tint for the ticket stub */
-  --muted: #4A5568;    /* secondary text (6.7:1 on cream) */
+  --ground: #FFFFFF;   /* white page background */
+  --ink: #12233F;      /* deep navy: body text, headings, ticket outline */
+  --accent: #2B5F8E;   /* harbor blue: links on hover, active nav, focus (6.8:1 on white) */
+  --surface: #F4F7FA;  /* sea-glass white for the ticket body */
+  --tint: #E2EBF4;     /* pale blue for the ticket stub */
+  --muted: #4B5C74;    /* secondary text (6.9:1 on white) */
 
   /* Five type sizes, clearly apart */
   --s1: 0.875rem;
   --s2: 1.0625rem;
   --s3: 1.375rem;
-  --s4: 2rem;
-  --s5: clamp(2.5rem, 8vw, 4.5rem);
+  --s4: 1.75rem;
+  --s5: clamp(2.25rem, 6vw, 3.5rem);
 
-  --head: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --head: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -27,7 +28,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 400 var(--s2)/1.6 var(--body);
+  font: 400 var(--s2)/1.65 var(--body);
 }
 
 /* Theme the browser's own surfaces too */
@@ -36,14 +37,14 @@ html { caret-color: var(--accent); }
 
 img, svg { max-width: 100%; height: auto; }
 
-a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+a { color: var(--ink); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent); }
 
 /* Keyboard focus is always visible */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* ---------- Layout ---------- */
-.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+.wrap { max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; }
 
 /* Skip link for keyboard users; appears only on focus */
 .skip {
@@ -53,112 +54,120 @@ a:hover { color: var(--accent); }
 .skip:focus { left: 0; z-index: 10; }
 
 /* ---------- Header and navigation ---------- */
-.site-header { border-bottom: 4px solid var(--ink); }
+/* Navy bar across the top; every color inside it is white so contrast stays high (about 16:1) */
+.site-header { background: var(--ink); color: #fff; }
 .site-header .wrap {
   display: flex; flex-wrap: wrap; align-items: center;
   justify-content: space-between; gap: 0.25rem 1.5rem;
 }
 .brand {
-  font: 800 var(--s3)/1 var(--head); text-transform: uppercase;
-  letter-spacing: 0.02em; text-decoration: none; padding: 0.9rem 0;
+  font: 700 var(--s3)/1 var(--head); color: #fff;
+  letter-spacing: -0.01em; text-decoration: none; padding: 1.1rem 0;
 }
-.brand:hover { color: var(--ink); }
+.brand:hover { color: #fff; }
 .nav { display: flex; flex-wrap: wrap; gap: 0 0.25rem; margin: 0; padding: 0; list-style: none; }
 .nav a {
   display: inline-flex; align-items: center; min-height: 44px;   /* touch target */
-  padding: 0 0.7rem; font: 600 var(--s1)/1 var(--head);
-  text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
-  border-bottom: 4px solid transparent; margin-bottom: -4px;
+  padding: 0 0.7rem; font: 500 var(--s1)/1 var(--head);
+  text-decoration: none; color: #fff;
+  border-bottom: 2px solid transparent;
 }
-.nav a:hover { border-bottom-color: var(--accent); color: var(--ink); }
-.nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+.nav a:hover { border-bottom-color: rgba(255,255,255,0.55); color: #fff; }
+.nav a[aria-current="page"] { border-bottom-color: #fff; font-weight: 700; }
+/* Phones: tighter link spacing so all five links fit on one row under the name */
+@media (max-width: 30rem) {
+  .nav { margin-left: -0.45rem; }
+  .nav a { padding: 0 0.45rem; }
+  .brand { padding: 0.9rem 0 0.4rem; }
+}
+/* The default blue focus ring would vanish on navy, so the header uses a white one */
+.site-header :focus-visible { outline-color: #fff; }
 
 /* ---------- Type ---------- */
-h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0 0 0.75rem; }
-h1 { font-size: var(--s5); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
-h2 { font-size: var(--s4); font-weight: 800; text-transform: uppercase; }
-h3 { font-size: var(--s3); font-weight: 700; }
-p { margin: 0 0 1rem; max-width: 40rem; }
-.lede { font-size: var(--s3); line-height: 1.4; max-width: 34rem; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+h1 { font-size: var(--s5); font-weight: 700; }
+h2 { font-size: var(--s4); font-weight: 700; }
+h3 { font-size: var(--s3); font-weight: 600; }
+p { margin: 0 0 1rem; max-width: 38rem; }
+.lede { font-size: var(--s3); line-height: 1.45; max-width: 34rem; color: var(--muted); }
 .muted { color: var(--muted); }
-main { padding: 2.5rem 0 4rem; }
-section + section { margin-top: 3rem; }
+main { padding: 3.5rem 0 5rem; }
+section + section { margin-top: 4rem; }
 
-/* Placeholder text: dashed red outline so it is easy to spot and replace */
+/* Placeholder text: dashed outline so it is easy to spot and replace */
 .ph {
-  border: 2px dashed var(--accent); padding: 0.75rem 1rem;
+  border: 1px dashed var(--accent); padding: 0.75rem 1rem;
   background: var(--surface); max-width: 40rem; margin: 0 0 1rem;
 }
 .ph p { margin: 0; }
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem;
-  background: var(--accent); color: #fff; font: 700 var(--s1)/1 var(--head);
-  text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none;
-  border: 2px solid var(--accent);
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.4rem;
+  background: var(--ink); color: #fff; font: 600 var(--s1)/1 var(--head);
+  text-decoration: none; border: 1.5px solid var(--ink);
 }
-.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.alt { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn.alt:hover { background: var(--ink); color: var(--ground); }
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.btn.alt:hover { background: var(--ink); color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 
 /* A control that is not live yet: visibly disabled, not a dead link */
 .off {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem;
-  border: 2px dashed var(--accent); color: var(--muted);
+  border: 1px dashed var(--accent); color: var(--muted);
   font: 600 var(--s1)/1.2 var(--body);
 }
 
 /* ---------- The ticket stub (the site's one design device) ---------- */
 .ticket {
   position: relative; display: grid; grid-template-columns: 1fr;
-  background: var(--surface); border: 2px solid var(--ink);
+  background: var(--surface); border: 1.5px solid var(--ink);
 }
-.ticket .main { padding: 1.5rem; }
+.ticket .main { padding: 1.75rem; }
 .ticket .stub {
-  padding: 1.5rem; background: var(--tint);
-  border-top: 2px dashed var(--ink);         /* the perforation on phones */
+  padding: 1.75rem; background: var(--tint);
+  border-top: 1.5px dashed var(--ink);       /* the perforation on phones */
 }
-/* Punched notches where the stub tears off: ground-colored circles sitting on the perforation.
+/* Punched notches where the stub tears off: page-colored circles sitting on the perforation.
    They hang off .stub so they follow it however tall it gets. */
 .ticket .stub { position: relative; }
 .ticket .stub::before, .ticket .stub::after {
   content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--ground); top: -12px;
+  background: var(--ground); border: 1.5px solid var(--ink); top: -12px;
 }
-.ticket .stub::before { left: -13px; }
-.ticket .stub::after  { right: -13px; }
-.ticket .label { font: 700 var(--s1)/1 var(--head); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.5rem; }
+.ticket .stub::before { left: -13px; clip-path: inset(0 0 0 50%); }
+.ticket .stub::after  { right: -13px; clip-path: inset(0 50% 0 0); }
+.ticket .label { font: 600 var(--s1)/1 var(--head); letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }
 .ticket ul { margin: 0; padding: 0; list-style: none; }
-.ticket li { padding: 0.35rem 0; border-bottom: 1px solid rgba(20,35,60,0.25); }
+.ticket li { padding: 0.45rem 0; border-bottom: 1px solid rgba(18,35,63,0.18); }
 .ticket li:last-child { border-bottom: 0; }
 
 @media (min-width: 48rem) {
   .ticket { grid-template-columns: 1fr 15rem; }
-  .ticket .stub { border-top: 0; border-left: 2px dashed var(--ink); }
+  .ticket .stub { border-top: 0; border-left: 1.5px dashed var(--ink); }
   /* On desktop the tear line is vertical, so the notches move to the top and bottom edges */
-  .ticket .stub::before { left: -12px; top: -13px; }
-  .ticket .stub::after  { left: -12px; right: auto; top: auto; bottom: -13px; }
+  .ticket .stub::before { left: -12px; right: auto; top: -13px; clip-path: inset(50% 0 0 0); }
+  .ticket .stub::after  { left: -12px; right: auto; top: auto; bottom: -13px; clip-path: inset(0 0 50% 0); }
 }
 
 /* ---------- Home hero ---------- */
-.hero { display: grid; gap: 2rem; align-items: start; }
+.hero { display: grid; gap: 2.5rem; align-items: start; }
 .photo { margin: 0; }
-.photo img { display: block; width: 100%; max-width: 20rem; border: 2px solid var(--ink); }
+.photo img { display: block; width: 100%; max-width: 20rem; }
 .photo figcaption { font-size: var(--s1); color: var(--muted); margin-top: 0.5rem; }
 @media (min-width: 48rem) {
-  .hero { grid-template-columns: 1fr 18rem; gap: 3rem; }
+  .hero { grid-template-columns: 1fr 18rem; gap: 4rem; }
 }
 
 /* ---------- Contact list ---------- */
 .contact-list { list-style: none; margin: 0; padding: 0; max-width: 34rem; }
-.contact-list li { border-top: 2px solid var(--ink); padding: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: baseline; }
-.contact-list li:last-child { border-bottom: 2px solid var(--ink); }
-.contact-list .k { font: 700 var(--s1)/1 var(--head); text-transform: uppercase; letter-spacing: 0.06em; min-width: 6rem; }
+.contact-list li { border-top: 1px solid var(--tint); padding: 1.1rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: baseline; }
+.contact-list li:last-child { border-bottom: 1px solid var(--tint); }
+.contact-list .k { font: 600 var(--s1)/1 var(--head); color: var(--muted); min-width: 6rem; }
 
 /* ---------- Footer ---------- */
-.site-footer { border-top: 4px solid var(--ink); padding: 1.5rem 0 2.5rem; font-size: var(--s1); color: var(--muted); }
+.site-footer { border-top: 1px solid var(--tint); padding: 1.75rem 0 2.5rem; font-size: var(--s1); color: var(--muted); }
 .site-footer p { margin: 0; max-width: none; }
 
 /* ---------- Motion: one quiet page-load moment, off for reduced-motion users ---------- */
